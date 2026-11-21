@@ -1,9 +1,11 @@
-// student id: 2024200000
+// student id: 2025201824
 // please change the above line to your student id
 
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <getopt.h>
+#include <unistd.h>
 
 void printSummary(int hits, int misses, int evictions)
 {
@@ -33,7 +35,36 @@ void printHelp(const char *name)
 
 int main(int argc, char *argv[])
 {
-  // printHelp(argv[0]);
+  int opt;
+  int verbose_flag = 0;
+  int s = -1, E = -1, b = -1;
+  char *trace_file = NULL;
+  while ((opt = getopt(argc, argv, "hvs:E:b:t:")) != -1) {
+      switch (opt) {
+          case 'h':
+              printHelp(argv[0]);
+              break;
+          case 'v':
+              verbose_flag = 1;
+              break;
+          case 's':
+              s = atoi(optarg);
+              break;
+          case 'E':
+              E = atoi(optarg);
+              break;
+          case 'b':
+              b = atoi(optarg);
+              break;
+          case 't':
+              trace_file = optarg;
+              break;
+          default:
+              print_usage(argv[0]);
+              return 1;
+      }
+  }
+  //
   printSummary(0, 0, 0);
   return 0;
 }
